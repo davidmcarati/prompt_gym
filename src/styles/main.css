@@ -403,6 +403,11 @@ body {
     flex-shrink: 0;
 }
 
+.config-group-model {
+    min-width: 180px;
+    flex: 1;
+}
+
 .config-label {
     font-size: 10px;
     font-weight: 600;

@@ -88,11 +88,10 @@
                             <label class="config-label" for="target-api-key">API Key</label>
                             <input type="password" id="target-api-key" class="config-input" placeholder="Paste your API key...">
                         </div>
-                        <div class="config-group">
+                        <div class="config-group config-group-model">
                             <label class="config-label" for="target-model">Model</label>
-                            <select id="target-model" class="config-select">
-                                <option value="">Select a model</option>
-                            </select>
+                            <input type="text" id="target-model" class="config-input" list="target-model-list" placeholder="Type or pick a model..." autocomplete="off">
+                            <datalist id="target-model-list"></datalist>
                         </div>
                         <div class="config-group config-group-sm">
                             <label class="config-label" for="target-temp">Temp</label>
@@ -127,13 +126,10 @@
                             <label class="config-label" for="trainer-api-key">API Key</label>
                             <input type="password" id="trainer-api-key" class="config-input" placeholder="Paste your API key...">
                         </div>
-                        <div class="config-group">
+                        <div class="config-group config-group-model">
                             <label class="config-label" for="trainer-model">Model</label>
-                            <select id="trainer-model" class="config-select">
-                                <option value="claude-sonnet-4-20250514">Claude Sonnet 4</option>
-                                <option value="claude-3-5-sonnet-20241022">Claude 3.5 Sonnet</option>
-                                <option value="gpt-4o">GPT-4o</option>
-                            </select>
+                            <input type="text" id="trainer-model" class="config-input" list="trainer-model-list" placeholder="Type or pick a model..." autocomplete="off">
+                            <datalist id="trainer-model-list"></datalist>
                         </div>
                         <button class="btn-run" id="btn-run" disabled>
                             <span class="btn-run-icon">▶</span>
@@ -156,6 +152,7 @@
     </main>
 
     <script src="src/prompt_parser.js"></script>
+    <script src="src/model_catalog.js"></script>
     <script src="src/variable_manager.js"></script>
     <script src="src/app.js"></script>
 </body>
