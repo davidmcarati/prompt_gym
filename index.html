@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prompt GYM — AI-Powered Recursive Prompt Fine-Tuning</title>
+    <meta name="description" content="A free, open-source browser tool that automatically fine-tunes your LLM prompts using a genetic algorithm. No install, no backend, fully private.">
+    <meta name="keywords" content="prompt engineering, prompt optimization, LLM, AI, genetic algorithm, prompt tuning, ChatGPT, Claude, together.ai, replicate, open source">
+    <meta name="author" content="Prompt GYM">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Prompt GYM — AI-Powered Recursive Prompt Fine-Tuning">
+    <meta property="og:description" content="Open-source browser tool that evolves your LLM prompts automatically using a genetic algorithm. Zero install, fully private.">
+    <meta property="og:url" content="https://github.com/your-username/prompt_gym">
+    <meta property="og:image" content="https://raw.githubusercontent.com/your-username/prompt_gym/main/assets/social_preview.png">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Prompt GYM — AI-Powered Recursive Prompt Fine-Tuning">
+    <meta name="twitter:description" content="Open-source browser tool that evolves your LLM prompts automatically. No backend, no sign-up, fully private.">
+    <meta name="twitter:image" content="https://raw.githubusercontent.com/your-username/prompt_gym/main/assets/social_preview.png">
+
+    <link rel="stylesheet" href="src/styles/main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="top-bar">
+        <div class="logo">
+            <span class="logo-icon">⚡</span>
+            <span class="logo-text">Prompt <span class="accent">GYM</span></span>
+        </div>
+        <div class="project-name">Untitled Project</div>
+    </header>
+
+    <main class="workspace">
+        <section class="panel panel-left">
+            <div class="panel-header">
+                <h2 class="panel-title">Prompt Editor</h2>
+                <span class="hint">Use {variable_name} to create dynamic inputs</span>
+            </div>
+            <div class="editor-wrap">
+                <textarea
+                    id="prompt-editor"
+                    class="prompt-editor"
+                    placeholder="Write your prompt here...&#10;&#10;Use {curly braces} to define variables that will become input fields automatically."
+                    spellcheck="false"
+                ></textarea>
+            </div>
+            <div class="variables-section" id="variables-section">
+                <div class="variables-header">
+                    <h3 class="variables-title">Variables</h3>
+                    <span class="variable-count" id="variable-count">0 detected</span>
+                </div>
+                <div class="variables-list" id="variables-list">
+                    <div class="variables-empty">No variables detected yet. Use {name} syntax in your prompt.</div>
+                </div>
+            </div>
+            <div class="expected-section">
+                <div class="panel-header">
+                    <h3 class="panel-title">Expected Result</h3>
+                </div>
+                <textarea
+                    id="expected-result"
+                    class="expected-editor"
+                    placeholder="Describe the expected output — free text, JSON, or both..."
+                    spellcheck="false"
+                ></textarea>
+            </div>
+        </section>
+
+        <section class="panel panel-right">
+            <div class="config-area">
+                <div class="config-row">
+                    <div class="config-row-label">
+                        <span class="config-row-icon">🎯</span>
+                        <span>Target Model</span>
+                    </div>
+                    <div class="config-row-fields">
+                        <div class="config-group">
+                            <label class="config-label" for="target-provider">Provider</label>
+                            <select id="target-provider" class="config-select">
+                                <option value="together">Together.ai</option>
+                                <option value="replicate">Replicate</option>
+                            </select>
+                        </div>
+                        <div class="config-group config-group-grow">
+                            <label class="config-label" for="target-api-key">API Key</label>
+                            <input type="password" id="target-api-key" class="config-input" placeholder="Paste your API key...">
+                        </div>
+                        <div class="config-group">
+                            <label class="config-label" for="target-model">Model</label>
+                            <select id="target-model" class="config-select">
+                                <option value="">Select a model</option>
+                            </select>
+                        </div>
+                        <div class="config-group config-group-sm">
+                            <label class="config-label" for="target-temp">Temp</label>
+                            <input type="number" id="target-temp" class="config-input" value="0.7" min="0" max="2" step="0.1">
+                        </div>
+                        <div class="config-group config-group-sm">
+                            <label class="config-label" for="target-top-p">Top P</label>
+                            <input type="number" id="target-top-p" class="config-input" value="0.9" min="0" max="1" step="0.05">
+                        </div>
+                        <div class="config-group config-group-sm">
+                            <label class="config-label" for="target-max-tokens">Max Tokens</label>
+                            <input type="number" id="target-max-tokens" class="config-input" value="1024" min="1" max="32000" step="1">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="config-row">
+                    <div class="config-row-label">
+                        <span class="config-row-icon">🧠</span>
+                        <span>Trainer Model</span>
+                    </div>
+                    <div class="config-row-fields">
+                        <div class="config-group">
+                            <label class="config-label" for="trainer-provider">Provider</label>
+                            <select id="trainer-provider" class="config-select">
+                                <option value="anthropic">Anthropic</option>
+                                <option value="openai">OpenAI</option>
+                                <option value="together">Together.ai</option>
+                            </select>
+                        </div>
+                        <div class="config-group config-group-grow">
+                            <label class="config-label" for="trainer-api-key">API Key</label>
+                            <input type="password" id="trainer-api-key" class="config-input" placeholder="Paste your API key...">
+                        </div>
+                        <div class="config-group">
+                            <label class="config-label" for="trainer-model">Model</label>
+                            <select id="trainer-model" class="config-select">
+                                <option value="claude-sonnet-4-20250514">Claude Sonnet 4</option>
+                                <option value="claude-3-5-sonnet-20241022">Claude 3.5 Sonnet</option>
+                                <option value="gpt-4o">GPT-4o</option>
+                            </select>
+                        </div>
+                        <button class="btn-run" id="btn-run" disabled>
+                            <span class="btn-run-icon">▶</span>
+                            Run
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-header">
+                <h2 class="panel-title">Output</h2>
+            </div>
+            <div class="output-wrap" id="output-wrap">
+                <div class="output-placeholder">
+                    <div class="output-placeholder-icon">◎</div>
+                    <div class="output-placeholder-text">Output will appear here once you run the prompt.</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="src/prompt_parser.js"></script>
+    <script src="src/variable_manager.js"></script>
+    <script src="src/app.js"></script>
+</body>
+</html>

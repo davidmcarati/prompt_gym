@@ -1,0 +1,30 @@
+{
+    "name": "prompt-gym",
+    "version": "0.1.0",
+    "description": "AI-powered recursive prompt fine-tuning using a genetic algorithm. Browser-only, zero-install, fully private.",
+    "keywords": [
+        "prompt-engineering",
+        "prompt-optimization",
+        "llm",
+        "ai",
+        "genetic-algorithm",
+        "prompt-tuning",
+        "chatgpt",
+        "claude",
+        "gpt-4",
+        "together-ai",
+        "replicate",
+        "prompt-testing",
+        "ai-tools",
+        "browser-tool",
+        "no-backend",
+        "open-source"
+    ],
+    "homepage": "https://github.com/your-username/prompt_gym",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/your-username/prompt_gym.git"
+    },
+    "license": "MIT",
+    "private": false
+}
